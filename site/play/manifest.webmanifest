@@ -1,0 +1,18 @@
+{
+  "name": "CROSSWIRE Tactical AR",
+  "short_name": "CROSSWIRE",
+  "description": "Phone camera tactical laser tag for friends — Android & iPhone.",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#0b0e11",
+  "theme_color": "#f59e0b",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

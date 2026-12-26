@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0b0e11" />
+  <title>CROSSWIRE — Tactical AR Field Tag</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <!-- ================= HOME SCREEN ================= -->
+  <section id="screen-home" class="screen active">
+    <div class="lang-toggle-bar">
+      <button id="btnLangHome" data-lang-toggle class="btn btn-sm btn-ghost" type="button">عربي</button>
+    </div>
+
+    <div class="brand-wrap" style="margin-top:8px;">
+      <div class="brand-tag">TACTICAL AR // v1.1</div>
+      <h1 class="brand-title">CROSSWIRE</h1>
+      <p class="brand-sub" data-i18n="brandSub">Camera laser tag for friends — no printed tags, no servers</p>
+    </div>
+
+    <div class="panel stack">
+      <div>
+        <label class="field-label" for="homeName" data-i18n="callsignLabel">Your Name (Callsign)</label>
+        <input id="homeName" class="input" maxlength="16" data-i18n-placeholder="callsignPlaceholder" placeholder="e.g. NOMAD" autocomplete="nickname" />
+      </div>
+
+      <button id="btnGoHost" class="btn btn-primary btn-lg" data-i18n="hostBtn">Host New Match</button>
+      <button id="btnGoJoin" class="btn btn-lg" data-i18n="joinBtn">Join a Friend’s Game</button>
+
+      <div class="row">
+        <button id="btnStartSim" class="btn btn-ghost grow btn-sm" data-i18n="testSandboxBtn">Test Sandbox (Bots)</button>
+        <button id="btnOpenGuide" class="btn btn-ghost btn-sm" data-i18n="guideBtn">How to Play</button>
+      </div>
+    </div>
+
+    <div class="panel join-steps-box">
+      <strong data-i18n="quickJoinTitle">How to Join a Game in 3 Easy Steps</strong>
+      <ol>
+        <li data-i18n="quickJoin1">Ask the host to open CROSSWIRE and tap “Host New Match”.</li>
+        <li data-i18n="quickJoin2">Tap “Join a Friend’s Game” here, then scan the QR code on the host’s screen or type their 6-letter code.</li>
+        <li data-i18n="quickJoin3">Allow Camera, Motion &amp; Location, stand still while the host scans you, and wait for the countdown!</li>
+      </ol>
+    </div>
+
+    <div class="panel stack">
+      <div class="panel-title">
+        <span data-i18n="perfTitle">Device &amp; Speed</span>
+        <span id="perfTierBadge" class="pill">CHECKING…</span>
+      </div>
+      <p id="perfBenchDetail" class="muted" style="margin:0;" data-i18n="perfMeasuring">Checking your phone speed for smooth aiming…</p>
+      <button id="btnToggleLowPerf" class="toggle-btn" type="button">
+        <span data-i18n="lowPerfToggle">Low Performance Mode (bars near crosshair only)</span>
+        <span id="lowPerfVal" class="val">OFF</span>
+      </button>
+      <div class="row between">
+        <span class="muted" data-i18n="audioSfx">Sound Effects</span>
+        <button id="btnToggleAudio" class="btn btn-sm btn-ghost" type="button">ON</button>
+      </div>
+    </div>
+
+    <p class="muted" style="text-align:center; max-width:460px; margin:0 auto;" data-i18n="homePrivacyNote">
+      Android 12+ APK &amp; iPhone Safari join the same match. All scans and locations stay on match phones and are deleted when play ends.
+    </p>
+  </section>
+
+  <!-- ================= JOIN SCREEN ================= -->
+  <section id="screen-join" class="screen">
+    <div class="topbar">
+      <button id="btnJoinBack" class="btn btn-sm btn-ghost" data-i18n="back">Back</button>
+      <h2 data-i18n="joinTitle">Join a Game</h2>
+      <button data-lang-toggle class="btn btn-sm btn-ghost" type="button">عربي</button>
+    </div>
+
+    <div class="panel join-steps-box">
+      <strong data-i18n="joinHowTitle">Not sure how to join?</strong>
+      <div data-i18n="joinHowBody" style="margin-top:4px;">
+        The host phone shows a square QR code and a 6-letter Team Code (like A7K9PX). Use either option below. Tip: connect all phones to the same Wi-Fi for the fastest response.
+      </div>
+    </div>
+
+    <div class="panel stack">
+      <div>
+        <label class="field-label" for="joinCode" data-i18n="roomCodeLabel">6-Letter Team Code (from host screen)</label>
+        <input id="joinCode" class="input code-input" maxlength="6" placeholder="A7K9PX" autocapitalize="characters" />
+      </div>
+      <button id="btnOpenQrScanner" class="btn btn-ghost" data-i18n="scanQrBtn">Scan Host’s QR Code</button>
+      <div>
+        <label class="field-label" for="joinTransport" data-i18n="relayLabel">Connection Method</label>
+        <select id="joinTransport" class="select">
+          <option value="auto" data-i18n="relayAuto">Auto (Recommended — Nostr Relays + PeerJS backup)</option>
+          <option value="nostr" data-i18n="relayNostr">Nostr Relays Only</option>
+          <option value="peerjs" data-i18n="relayPeerjs">PeerJS Public Server</option>
+        </select>
+      </div>
+      <button id="btnJoinConnect" class="btn btn-primary btn-lg" data-i18n="connectBtn">Join Lobby Now</button>
+      <p id="joinStatus" class="muted" style="margin:0; text-align:center;"></p>
+    </div>
+  </section>
+
+  <!-- ================= QR SCANNER SCREEN ================= -->
+  <section id="screen-qr" class="screen fullscreen-cam">
+    <video id="qrVideo" class="cam-video" playsinline webkit-playsinline muted></video>
+    <div class="scan-overlay">
+      <div class="row between">
+        <button id="btnQrClose" class="btn btn-sm btn-ghost" data-i18n="cancel">Cancel</button>
+        <span class="pill warn">QR</span>
+      </div>
+      <div class="scan-frame" style="height:min(62vw,240px); width:min(62vw,240px);">
+        <span class="scan-angle-badge">QR</span>
+      </div>
+      <p class="muted" style="text-align:center; color:#fff; background:rgba(0,0,0,0.65); padding:8px 10px; border-radius:6px;" data-i18n="qrTip">
+        Point your camera straight at the QR code on the host phone.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= LOBBY SCREEN ================= -->
+  <section id="screen-lobby" class="screen">
+    <div class="topbar">
+      <button id="btnLobbyLeave" class="btn btn-sm btn-ghost" data-i18n="leave">Leave</button>
+      <h2 id="lobbyTitle">Lobby</h2>
+      <div class="row" style="gap:4px;">
+        <button data-lang-toggle class="btn btn-sm btn-ghost" type="button" style="padding:7px 9px;">عربي</button>
+        <button id="btnLobbyGuide" class="btn btn-sm btn-ghost" data-i18n="guide">Guide</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">
+        <span data-i18n="roomAccess">Share With Friends to Join</span>
+        <span id="lobbyNetBadge" class="pill warn">CONNECTING</span>
+      </div>
+      <div class="lobby-code-box">
+        <div id="lobbyQr" class="qr-slot">QR…</div>
+        <div class="stack" style="align-items:center; max-width:240px; text-align:center;">
+          <span class="field-label" style="margin:0;" data-i18n="teamCodeLabel">Team Code</span>
+          <div id="lobbyCodeText" class="team-code-big">------</div>
+          <button id="btnCopyJoinLink" class="btn btn-sm btn-ghost" data-i18n="copyLinkBtn">Copy Join Link</button>
+          <span id="lobbyPlayerCount" class="pill">0 / 8</span>
+          <span id="lobbyPingPill" class="pill" style="display:none;">--ms</span>
+        </div>
+      </div>
+      <p class="muted" style="margin:10px 0 0; text-align:center;" data-i18n="qrHint">
+        Friends open CROSSWIRE → “Join a Friend’s Game” → scan this QR or type the code.
+      </p>
+    </div>
+
+    <div id="lobbyConflictBox" class="panel" style="display:none; padding:10px;">
+      <div id="lobbyConflictList" class="stack"></div>
+    </div>
+
+    <div id="hostSettingsPanel" class="panel stack">
+      <div class="panel-title">
+        <span data-i18n="matchSettingsTitle">Match Settings (Host)</span>
+        <span class="pill ok" data-i18n="refereeBadge">REFEREE</span>
+      </div>
+      <div class="grid-2">
+        <button id="setModeBtn" class="toggle-btn" type="button">
+          <span data-i18n="modeLabel">Mode</span><span id="setModeVal" class="val">FFA</span>
+        </button>
+        <button id="setFfBtn" class="toggle-btn on" type="button">
+          <span data-i18n="ffLabel">Friendly Fire</span><span id="setFfVal" class="val">ON</span>
+        </button>
+        <button id="setLivesBtn" class="toggle-btn" type="button">
+          <span data-i18n="livesLabel">Lives</span><span id="setLivesVal" class="val">RESPAWN</span>
+        </button>
+        <button id="setTimeBtn" class="toggle-btn" type="button">
+          <span data-i18n="timerLabel">Timer</span><span id="setTimeVal" class="val">5 MIN</span>
+        </button>
+      </div>
+      <div class="row between">
+        <label class="field-label" for="setMaxPlayers" style="margin:0;" data-i18n="maxPlayersLabel">Max Players</label>
+        <select id="setMaxPlayers" class="select" style="width:96px; padding:6px 8px;">
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+          <option value="6">6</option>
+          <option value="7">7</option>
+          <option value="8" selected>8</option>
+        </select>
+      </div>
+      <div id="simLobbyControls" class="row wrap" style="display:none;">
+        <button id="btnToggleSimilarBots" class="btn btn-sm btn-ghost grow" type="button" data-i18n="toggleSimilarBtn">Similar Outfits Pack</button>
+        <button id="btnAddClashBot" class="btn btn-sm btn-ghost grow" type="button" data-i18n="addClashBtn">+ Add Identical Outfit Bot</button>
+      </div>
+    </div>
+
+    <div class="panel stack">
+      <div class="panel-title">
+        <span data-i18n="playersTitle">Players</span>
+        <span class="muted" data-i18n="swatchesLegend">Top / Trousers / Case</span>
+      </div>
+      <div id="lobbyPlayerList" class="stack"></div>
+    </div>
+
+    <div class="panel stack">
+      <div class="row">
+        <button id="btnAimCheck" class="btn btn-ghost grow" data-i18n="aimCheckBtn">Quick Aim Check</button>
+        <button id="btnStartMatch" class="btn btn-primary grow btn-lg" disabled data-i18n="startMatchBtn">Start Match</button>
+      </div>
+      <p id="lobbyStartHint" class="muted" style="margin:0; text-align:center;"></p>
+    </div>
+  </section>
+
+  <!-- ================= HOST 360 SCAN SCREEN ================= -->
+  <section id="screen-scan" class="screen fullscreen-cam">
+    <video id="scanVideo" class="cam-video" playsinline webkit-playsinline muted></video>
+    <div class="scan-overlay">
+      <div class="row between">
+        <button id="btnScanCancel" class="btn btn-sm btn-ghost" data-i18n="scanCancel">Cancel</button>
+        <span id="scanTargetBadge" class="pill warn">SCAN</span>
+      </div>
+
+      <div class="scan-frame">
+        <span id="scanAngleBadge" class="scan-angle-badge">FRONT</span>
+      </div>
+
+      <div class="panel" style="margin:0 auto; padding:12px;">
+        <div id="scanStepChips" class="scan-steps"></div>
+        <div class="row between" style="margin-bottom:8px;">
+          <div class="swatches" id="scanPreviewSwatches">
+            <span class="swatch missing"></span>
+            <span class="swatch missing"></span>
+            <span class="swatch missing"></span>
+          </div>
+          <label class="muted"><span data-i18n="scanHeight">Height:</span>
+            <select id="scanHeightSel" class="select" style="width:auto; display:inline; padding:4px 6px; font-size:12px;">
+              <option value="155">155cm</option>
+              <option value="165">165cm</option>
+              <option value="173" selected>173cm</option>
+              <option value="182">182cm</option>
+              <option value="192">192cm</option>
+            </select>
+          </label>
+        </div>
+        <div class="row">
+          <button id="btnScanCapture" class="btn btn-primary grow">Capture</button>
+          <button id="btnScanSave" class="btn btn-good" disabled data-i18n="scanSave">Save Scan</button>
+        </div>
+        <p id="scanHint" class="muted" style="margin:6px 0 0; text-align:center;" data-i18n="scanGuide">
+          Keep the player fully inside the dashed box, then turn slowly once.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MATCH / AIM CHECK HUD ================= -->
+  <section id="screen-match" class="screen fullscreen-cam">
+    <video id="matchVideo" class="cam-video" playsinline webkit-playsinline muted></video>
+    <svg id="hudOverlay" viewBox="0 0 1000 1000" preserveAspectRatio="none"></svg>
+    <div id="scopeVignette" class="scope-vignette"></div>
+    <div id="jamVignette" class="jam-vignette"></div>
+    <div id="damageVignette" class="damage-vignette"></div>
+    <div id="muzzleFlash" class="muzzle-flash"></div>
+
+    <!-- Center Crosshair -->
+    <div id="crosshair" class="crosshair-wrap">
+      <svg class="lock-progress-svg" viewBox="0 0 72 72">
+        <circle cx="36" cy="36" r="32" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="3" />
+        <circle id="lockArc" cx="36" cy="36" r="32" fill="none" stroke="#f59e0b" stroke-width="3.5"
+                stroke-dasharray="201.06" stroke-dashoffset="201.06" stroke-linecap="round" />
+      </svg>
+      <div class="crosshair-ring"></div>
+      <div class="crosshair-tick t"></div>
+      <div class="crosshair-tick b"></div>
+      <div class="crosshair-tick l"></div>
+      <div class="crosshair-tick r"></div>
+      <div class="crosshair-dot"></div>
+      <div id="crosshairTag" class="crosshair-target-tag">TARGET</div>
+    </div>
+
+    <svg id="hitMarker" class="hit-marker" viewBox="0 0 36 36">
+      <path d="M5 5l8 8M31 5l-8 8M5 31l8-8M31 31l-8-8" stroke="#fff" stroke-width="3.2" stroke-linecap="round" />
+    </svg>
+
+    <!-- Top HUD -->
+    <div class="hud-top">
+      <div class="stack" style="gap:4px;">
+        <div class="hud-chip row" style="gap:8px;">
+          <span id="hudClock" class="hud-clock">5:00</span>
+          <span id="hudTeamScore" class="pill" style="display:none;">A 0 - 0 B</span>
+        </div>
+        <div class="row" style="gap:4px;">
+          <button id="btnToggleDebug" class="btn btn-sm btn-ghost" style="padding:4px 8px; font-size:10px;">DBG</button>
+          <button id="btnExitMatch" class="btn btn-sm btn-ghost" style="padding:4px 8px; font-size:10px;" data-i18n="exitBtn">EXIT</button>
+          <span id="hudVisionBadge" class="pill ok">DET</span>
+        </div>
+      </div>
+
+      <div id="hudKillFeed" class="kill-feed"></div>
+    </div>
+
+    <!-- Toggleable Debug Overlay -->
+    <div id="debugPanel" class="debug-panel"></div>
+
+    <!-- Weapon Silhouette -->
+    <div id="weaponDock" class="hud-weapon-dock"></div>
+
+    <!-- Bottom HUD -->
+    <div class="hud-bottom">
+      <div class="hud-vitals">
+        <div class="hud-chip stack" style="gap:5px; padding:7px 9px;">
+          <div class="row between">
+            <span class="field-label" style="margin:0;">HP</span>
+            <span id="hudHpText" style="font-family:var(--mono); font-weight:900; font-size:13px;">100</span>
+          </div>
+          <div class="hp-bar-outer"><div id="hudHpBar" class="hp-bar-fill" style="width:100%;"></div></div>
+          <div class="row between">
+            <span id="hudWeaponName" style="font-family:var(--mono); font-size:10px; color:var(--accent); font-weight:800;">M9-V PULSE</span>
+            <span id="hudAmmo" class="ammo-readout">12<small>/12</small></span>
+          </div>
+        </div>
+        <div id="weaponStrip" class="weapon-strip"></div>
+      </div>
+
+      <div class="fire-controls">
+        <button id="btnReload" class="btn-reload" type="button" data-i18n="reloadBtn">RLD</button>
+        <button id="btnFire" class="btn-fire" type="button" data-i18n="fireBtn">FIRE</button>
+      </div>
+    </div>
+
+    <!-- Countdown Overlay -->
+    <div id="countdownOverlay" class="center-overlay">
+      <div class="brand-tag" data-i18n="deployingIn">STARTING IN</div>
+      <div id="countdownNum" class="countdown-num">5</div>
+    </div>
+
+    <!-- Eliminated Overlay -->
+    <div id="eliminatedOverlay" class="center-overlay">
+      <h2 class="elim-title" data-i18n="eliminatedTitle">ELIMINATED</h2>
+      <p id="elimByText" style="font-size:18px; font-weight:800; margin:0 0 12px;">—</p>
+      <p id="elimSubText" class="muted" style="font-size:14px;"></p>
+    </div>
+
+    <!-- Aim Check Banner -->
+    <div id="aimCheckBar" class="hud-chip" style="display:none; position:absolute; left:50%; transform:translateX(-50%); top:calc(74px + var(--safe-t)); z-index:26; text-align:center; max-width:86vw;">
+      <strong style="color:var(--accent); font-family:var(--mono); font-size:12px;" data-i18n="aimCheckTitle">AIM CHECK</strong>
+      <div class="muted" style="font-size:11px;" data-i18n="aimCheckSub">Point at a scanned friend and confirm the crosshair locks red with their name.</div>
+      <button id="btnCloseAimCheck" class="btn btn-sm btn-primary" style="margin-top:6px;" data-i18n="backToLobby">Back to Lobby</button>
+    </div>
+  </section>
+
+  <!-- ================= END OF MATCH SCREEN ================= -->
+  <section id="screen-end" class="screen">
+    <div class="brand-wrap" style="margin-top:10px;">
+      <div class="brand-tag" data-i18n="matchComplete">MATCH COMPLETE</div>
+      <h1 id="endWinnerTitle" class="brand-title" style="font-size:clamp(28px,8vw,44px);">WINNER</h1>
+      <p id="endWinnerSub" class="brand-sub"></p>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title"><span data-i18n="leaderboardTitle">Leaderboard</span><span>K / D / ACC</span></div>
+      <table class="lb-table">
+        <thead>
+          <tr><th>#</th><th data-i18n="colPlayer">Player</th><th>K</th><th>D</th><th>ACC</th></tr>
+        </thead>
+        <tbody id="endLeaderboardBody"></tbody>
+      </table>
+    </div>
+
+    <div class="panel stack">
+      <button id="btnRematch" class="btn btn-primary btn-lg" style="display:none;" data-i18n="rematchBtn">Rematch (Same Lobby)</button>
+      <button id="btnEndLeave" class="btn btn-danger btn-lg" data-i18n="leaveWipeBtn">Leave &amp; Delete Match Data</button>
+      <p class="muted" style="margin:0; text-align:center;" data-i18n="endPrivacyNote">
+        All scans, temporary frames, and location data are deleted when you leave.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= PRIVACY CONSENT MODAL ================= -->
+  <div id="modalConsent" class="modal-backdrop">
+    <div class="modal-card stack">
+      <div class="panel-title" style="margin:0;"><span data-i18n="consentTitle">Privacy &amp; Safety Agreement</span></div>
+      <p class="muted" style="margin:0; color:#e2e8f0; line-height:1.5;" data-i18n="consentIntro">
+        CROSSWIRE uses your camera, motion compass, and location for local laser tag with friends.
+      </p>
+      <ul class="guide-list">
+        <li data-i18n="consent1">Outfit scans stay strictly on match phones (compact colour/shape numbers — no raw photos uploaded).</li>
+        <li data-i18n="consent2">Location runs ONLY during play to rule out impossible targets behind you or far away.</li>
+        <li data-i18n="consent3">Everything is deleted automatically when the match ends or you leave.</li>
+        <li data-i18n="consent4">Play in a private area free of outsiders, mirrors, and trip hazards.</li>
+      </ul>
+      <label class="consent-row">
+        <input id="chkConsent" type="checkbox" />
+        <span data-i18n="consentCheck">I agree to camera, motion, and match-only location use, and I will play safely.</span>
+      </label>
+      <div class="row">
+        <button id="btnConsentCancel" class="btn btn-ghost grow" data-i18n="cancel">Cancel</button>
+        <button id="btnConsentAgree" class="btn btn-primary grow" disabled data-i18n="agreeContinue">Agree &amp; Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= BEFORE-A-MATCH GUIDE MODAL ================= -->
+  <div id="modalGuide" class="modal-backdrop">
+    <div class="modal-card stack">
+      <div class="panel-title" style="margin:0;"><span data-i18n="guideTitle">Before a Match</span></div>
+      <ol class="guide-list">
+        <li data-i18n="guide1">Install the Android APK or open the link in Safari (iPhone). Charge phones and use the same Wi-Fi if possible.</li>
+        <li data-i18n="guide2">Host taps “Host New Match”, picks Free-for-All or Two Teams, friendly fire, lives, and timer.</li>
+        <li data-i18n="guide3">Friends tap “Join a Friend’s Game”, enter their name, scan the QR code (or type the 6-letter code), and allow Camera, Motion, and Location.</li>
+        <li data-i18n="guide4">Host scans every player (front, left, back, right). Pick different shirt colours — even on the same team!</li>
+        <li data-i18n="guide5">Everyone taps “Quick Aim Check” to verify the crosshair locks cleanly.</li>
+        <li data-i18n="guide6">Play in a private area with no outsiders, mirrors, or trip hazards.</li>
+        <li data-i18n="guide7">Host presses “Start Match” — a 5-second countdown begins.</li>
+      </ol>
+      <button id="btnCloseGuide" class="btn btn-primary" data-i18n="gotIt">Got It</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

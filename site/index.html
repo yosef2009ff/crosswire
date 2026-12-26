@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0e11" />
+  <title>CROSSWIRE — Install Tactical AR Laser Tag</title>
+  <style>
+    :root {
+      --bg: #0b0e11;
+      --card: #12171c;
+      --line: rgba(148, 163, 184, 0.24);
+      --accent: #f59e0b;
+      --good: #22c55e;
+      --alpha: #38bdf8;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.55;
+      padding: 18px 16px 48px;
+    }
+    body.rtl { direction: rtl; }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(148,163,184,.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148,163,184,.03) 1px, transparent 1px);
+      background-size: 28px 28px;
+      z-index: -1;
+    }
+    .wrap { max-width: 740px; margin: 0 auto; }
+    .lang-bar { display: flex; justify-content: flex-end; }
+    .lang-btn {
+      background: var(--card);
+      border: 1px solid var(--line);
+      color: var(--text);
+      font-weight: 800;
+      font-size: 13px;
+      padding: 6px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .hero { text-align: center; padding: 14px 0 20px; }
+    .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      border: 1px solid rgba(245,158,11,0.55);
+      background: rgba(245,158,11,0.12);
+      padding: 4px 10px;
+      border-radius: 3px;
+    }
+    h1 {
+      margin: 12px 0 6px;
+      font-size: clamp(38px, 10vw, 60px);
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      line-height: 1;
+    }
+    body.rtl h1 { letter-spacing: 0.04em; }
+    .sub { color: var(--muted); font-size: 15px; margin: 0 auto; max-width: 540px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin: 20px 0;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .android h2 { color: var(--good); }
+    .iphone h2 { color: var(--alpha); }
+    .btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 13px 16px;
+      border-radius: 7px;
+      margin: 12px 0;
+      cursor: pointer;
+    }
+    .btn-android { background: var(--good); color: #052e16; }
+    .btn-iphone { background: var(--alpha); color: #082f49; }
+    .btn-ghost { border: 1px solid var(--line); color: var(--text); background: transparent; }
+    ol, ul { margin: 8px 0 0; padding-inline-start: 20px; color: #cbd5e1; font-size: 13px; }
+    li { margin-bottom: 6px; }
+    .note { font-size: 12px; color: var(--muted); margin-top: 8px; }
+    .footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 22px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="lang-bar">
+      <button id="langBtn" class="lang-btn" type="button">عربي</button>
+    </div>
+
+    <header class="hero">
+      <div class="badge" data-t="badge">ANDROID 12+ &amp; IPHONE SAFARI</div>
+      <h1>CROSSWIRE</h1>
+      <p class="sub" data-t="sub">Tactical phone-camera laser tag for friends. No printed markers, no accounts, no paid servers.</p>
+    </header>
+
+    <div class="grid">
+      <section class="card android" style="margin-bottom:0;">
+        <h2 data-t="androidTitle">Android (APK)</h2>
+        <p style="margin:0; font-size:13px; color:#cbd5e1;" data-t="androidDesc">Standalone app for Android 12 and newer. Does not require opening Chrome.</p>
+        <a id="apkDownloadBtn" class="btn btn-android" href="./apk/crosswire.apk" download data-t="apkBtn">Download Android APK</a>
+        <ol>
+          <li data-t="a1">Tap Download Android APK above.</li>
+          <li data-t="a2">Open the downloaded file from Notifications or Files.</li>
+          <li data-t="a3">If asked, turn on “Install unknown apps” for your browser.</li>
+          <li data-t="a4">Tap Install, open CROSSWIRE, and allow Camera + Location.</li>
+        </ol>
+        <div id="apkHint" class="note" data-t="apkHint">Built via GitHub Actions (Capacitor Android 12+).</div>
+      </section>
+
+      <section class="card iphone" style="margin-bottom:0;">
+        <h2 data-t="iphoneTitle">iPhone (Safari)</h2>
+        <p style="margin:0; font-size:13px; color:#cbd5e1;" data-t="iphoneDesc">Same game, same lobby — Android and iPhone players join together.</p>
+        <a class="btn btn-iphone" href="./play/" data-t="iphoneBtn">Open in Safari</a>
+        <ol>
+          <li data-t="i1">Open this button in Safari (iOS 15+).</li>
+          <li data-t="i2">Optional: tap Share → Add to Home Screen for fullscreen play.</li>
+          <li data-t="i3">Type your name and allow Camera, Motion, and Location when asked.</li>
+        </ol>
+        <a class="btn btn-ghost" href="./play/?test=1" data-t="testBtn">Try Test Sandbox (Bots)</a>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2 style="color:var(--accent);" data-t="joinTitle">How to Join a Game Together</h2>
+      <ol>
+        <li data-t="j1">One friend is the Host: open CROSSWIRE, type a name, and tap “Host New Match”.</li>
+        <li data-t="j2">Everyone else taps “Join a Friend’s Game”, types their name, and scans the QR code on the host’s screen (or types the 6-letter code).</li>
+        <li data-t="j3">Connect all phones to the same Wi-Fi if possible for the lowest latency.</li>
+        <li data-t="j4">The host scans each player turning around once (front, left, back, right). Pick distinct shirt colours!</li>
+        <li data-t="j5">Everyone checks aim, plays in a private space with no outsiders/mirrors/trip hazards, and the host presses Start.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2 style="color:var(--accent);" data-t="privTitle">Privacy</h2>
+      <ul>
+        <li data-t="p1">Player scans are turned into compact colour/shape numbers and stay strictly on match phones.</li>
+        <li data-t="p2">Location runs ONLY during play to rule out impossible targets (never decides a hit alone).</li>
+        <li data-t="p3">All scans, temporary frames, and location data are deleted automatically when the match ends.</li>
+      </ul>
+    </section>
+
+    <p class="footer" data-t="footer">CROSSWIRE · Original tactical AR laser tag · Hosted free on Cloudflare Pages</p>
+  </div>
+
+  <script>
+    const DICT = {
+      en: {
+        badge: 'ANDROID 12+ & IPHONE SAFARI',
+        sub: 'Tactical phone-camera laser tag for friends. No printed markers, no accounts, no paid servers.',
+        androidTitle: 'Android (APK)',
+        androidDesc: 'Standalone app for Android 12 and newer. Does not require opening Chrome.',
+        apkBtn: 'Download Android APK',
+        apkPending: 'APK Pending GitHub Build',
+        a1: 'Tap Download Android APK above.',
+        a2: 'Open the downloaded file from Notifications or Files.',
+        a3: 'If asked, turn on “Install unknown apps” for your browser.',
+        a4: 'Tap Install, open CROSSWIRE, and allow Camera + Location.',
+        apkHint: 'Built via GitHub Actions (Capacitor Android 12+).',
+        apkMissing: 'APK file not uploaded yet. Run GitHub Actions (.github/workflows/build-apk.yml), then place crosswire.apk in /apk/ (if ≤ 25 MiB) or link your GitHub Release URL.',
+        iphoneTitle: 'iPhone (Safari)',
+        iphoneDesc: 'Same game, same lobby — Android and iPhone players join together.',
+        iphoneBtn: 'Open in Safari',
+        i1: 'Open this button in Safari (iOS 15+).',
+        i2: 'Optional: tap Share → Add to Home Screen for fullscreen play.',
+        i3: 'Type your name and allow Camera, Motion, and Location when asked.',
+        testBtn: 'Try Test Sandbox (Bots)',
+        joinTitle: 'How to Join a Game Together',
+        j1: 'One friend is the Host: open CROSSWIRE, type a name, and tap “Host New Match”.',
+        j2: 'Everyone else taps “Join a Friend’s Game”, types their name, and scans the QR code on the host’s screen (or types the 6-letter code).',
+        j3: 'Connect all phones to the same Wi-Fi if possible for the lowest latency.',
+        j4: 'The host scans each player turning around once (front, left, back, right). Pick distinct shirt colours!',
+        j5: 'Everyone checks aim, plays in a private space with no outsiders/mirrors/trip hazards, and the host presses Start.',
+        privTitle: 'Privacy',
+        p1: 'Player scans are turned into compact colour/shape numbers and stay strictly on match phones.',
+        p2: 'Location runs ONLY during play to rule out impossible targets (never decides a hit alone).',
+        p3: 'All scans, temporary frames, and location data are deleted automatically when the match ends.',
+        footer: 'CROSSWIRE · Original tactical AR laser tag · Hosted free on Cloudflare Pages',
+      },
+      ar: {
+        badge: 'أندرويد 12+ وآيفون SAFARI',
+        sub: 'لعبة ليزر تاق بكاميرا الجوال مع الأصدقاء — بدون بطاقات مطبوعة أو حسابات أو سيرفرات مدفوعة.',
+        androidTitle: 'أندرويد (ملف APK)',
+        androidDesc: 'تطبيق مستقل لأندرويد 12 وأحدث. لا يحتاج فتح متصفح كروم.',
+        apkBtn: 'تحميل تطبيق أندرويد APK',
+        apkPending: 'بانتظار بناء APK عبر GitHub',
+        a1: 'اضغط «تحميل تطبيق أندرويد APK» بالأعلى.',
+        a2: 'افتح الملف بعد التحميل من الإشعارات أو تطبيق الملفات.',
+        a3: 'إذا طُلب منك، فعّل «تثبيت التطبيقات غير المعروفة» للمتصفح.',
+        a4: 'اضغط تثبيت، افتح CROSSWIRE، واسمح بالكاميرا والموقع.',
+        apkHint: 'يُبنى تلقائياً عبر GitHub Actions (أندرويد 12+).',
+        apkMissing: 'ملف APK غير مرفوع بعد. شغّل GitHub Actions (.github/workflows/build-apk.yml)، ثم ضع crosswire.apk داخل /apk/ (إذا ≤ 25 MiB) أو اربط برابط GitHub Release.',
+        iphoneTitle: 'آيفون (Safari)',
+        iphoneDesc: 'نفس اللعبة ونفس اللوبي — لاعبو أندرويد وآيفون يلعبون معاً.',
+        iphoneBtn: 'افتح اللعبة في Safari',
+        i1: 'افتح هذا الزر داخل متصفح Safari (iOS 15+).',
+        i2: 'اختياري: اضغط مشاركة ← إضافة للشاشة الرئيسية للعب بملء الشاشة.',
+        i3: 'اكتب اسمك واسمح بالكاميرا والحركة والموقع عند الطلب.',
+        testBtn: 'جرّب ساحة التجربة (بوتات)',
+        joinTitle: 'كيف تنضمون لنفس المباراة بسهولة',
+        j1: 'شخص واحد يكون المُضيف: يفتح CROSSWIRE، يكتب اسمه، ويضغط «إنشاء مباراة جديدة».',
+        j2: 'باقي الأصدقاء يضغطون «الانضمام لمباراة صديق»، يكتبون الاسم، ويمسحون رمز QR من شاشة المُضيف (أو يكتبون الكود من 6 خانات).',
+        j3: 'اشبكوا جميع الجوالات على نفس الواي فاي إن أمكن لأقل تأخير (Latency).',
+        j4: 'يمسح المُضيف كل لاعب بدورة واحدة (أمام، يسار، خلف، يمين). اختاروا ألوان ملابس مختلفة!',
+        j5: 'افحصوا التصويب، والعبوا في مكان خاص بدون غرباء أو مرايا أو عوائق، ثم يضغط المُضيف ابدأ.',
+        privTitle: 'الخصوصية',
+        p1: 'فحوصات الملابس تتحول إلى أرقام ألوان وشكل مختصرة وتبقى على جوالات المباراة فقط.',
+        p2: 'الموقع يعمل فقط أثناء اللعب لاستبعاد الأهداف المستحيلة (ولا يقرر الإصابة وحده أبداً).',
+        p3: 'تُحذف جميع الفحوصات والإطارات المؤقتة والموقع تلقائياً فور انتهاء المباراة.',
+        footer: 'CROSSWIRE · لعبة ليزر تاق أصلية · مستضافة مجاناً على Cloudflare Pages',
+      },
+    };
+    let lang = (localStorage.getItem('crosswire_lang') || (navigator.language.startsWith('ar') ? 'ar' : 'en')) === 'ar' ? 'ar' : 'en';
+    let apkMissing = false;
+    function render() {
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.body.classList.toggle('rtl', lang === 'ar');
+      document.getElementById('langBtn').textContent = lang === 'ar' ? 'EN' : 'عربي';
+      document.querySelectorAll('[data-t]').forEach((el) => {
+        const k = el.dataset.t;
+        if (DICT[lang][k]) el.textContent = DICT[lang][k];
+      });
+      if (apkMissing) {
+        document.getElementById('apkDownloadBtn').textContent = DICT[lang].apkPending;
+        document.getElementById('apkHint').textContent = DICT[lang].apkMissing;
+      }
+    }
+    document.getElementById('langBtn').onclick = () => {
+      lang = lang === 'ar' ? 'en' : 'ar';
+      try { localStorage.setItem('crosswire_lang', lang); } catch {}
+      render();
+    };
+    render();
+    fetch('./apk/crosswire.apk', { method: 'HEAD' }).then((res) => {
+      if (!res.ok) {
+        apkMissing = true;
+        const btn = document.getElementById('apkDownloadBtn');
+        btn.removeAttribute('href');
+        btn.removeAttribute('download');
+        btn.style.opacity = '0.55';
+        btn.style.cursor = 'not-allowed';
+        render();
+      }
+    }).catch(() => {});
+  </script>
+</body>
+</html>
